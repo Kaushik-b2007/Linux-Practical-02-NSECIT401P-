@@ -1,0 +1,92 @@
+Linux-Practical-02(N-SSCIT401P)
+
+
+kaushik@KAUSHIK:~$ mkdir -p ~/NSECIT401P/Practical02
+kaushik@KAUSHIK:~$ cd ~/NSECIT401P/Practical02
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ echo "Permission practice file" > sample.txt
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ ls -l sample.txt
+-rw-r--r-- 1 kaushik kaushik 25 Dec 30 16:52 sample.txt
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ chmod u+x sample.txt
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ ls -l sample.txt
+-rwxr--r-- 1 kaushik kaushik 25 Dec 30 16:52 sample.txt
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ chmod 640 sample txt
+chmod: cannot access 'sample': No such file or directory
+chmod: cannot access 'txt': No such file or directory
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ chmod 640 sample.txt
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ ls -l sample.txt
+-rw-r----- 1 kaushik kaushik 25 Dec 30 16:52 sample.txt
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ whoami
+kaushik
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ id
+uid=1000(kaushik) gid=1000(kaushik) groups=1000(kaushik),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ groups
+kaushik adm cdrom sudo dip plugdev users
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ ps
+    PID TTY          TIME CMD
+    322 pts/0    00:00:00 bash
+    588 pts/0    00:00:00 ps
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ ps -ef | head
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 16:50 ?        00:00:00 /sbin/init
+root           2       1  0 16:50 hvc0     00:00:00 /init
+root           3       2  0 16:50 hvc0     00:00:00 init-watcher
+root           7       2  0 16:50 hvc0     00:00:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          47       1  0 16:50 ?        00:00:00 /usr/lib/systemd/systemd-journald
+systemd+      79       1  0 16:50 ?        00:00:00 /usr/lib/systemd/systemd-resolved
+root          86       1  0 16:50 ?        00:00:00 /usr/lib/systemd/systemd-udevd
+root         134       1  0 16:50 ?        00:00:00 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+root         140       1  0 16:50 ?        00:00:00 /usr/sbin/cron -f -P
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ top
+top - 16:55:01 up 4 min,  1 user,  load average: 0.11, 0.05, 0.01
+Tasks:  26 total,   1 running,  25 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni, 97.9 id,  2.1 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   5749.7 total,   5242.7 free,    475.6 used,    170.6 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   5274.1 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   24232  15428  11632 S   0.0   0.3   0:00.55 systemd
+      2 root      20   0    3820   2524   2392 S   0.0   0.0   0:00.00 init-systemd(Ub
+      3 root      20   0    3680   2216   2120 S   0.0   0.0   0:00.00 init-watcher
+      7 root      20   0    3820   2292   2184 S   0.0   0.0   0:00.00 init
+     47 root      19  -1   42484  19348  18100 S   0.0   0.3   0:00.12 systemd-journal
+     79 systemd+  20   0   22416  14460  11968 S   0.0   0.2   0:00.06 systemd-resolve
+     86 root      20   0   34616  12020   9240 S   0.0   0.2   0:00.28 systemd-udevd
+    134 root      20   0    2888   1948   1820 S   0.0   0.0   0:00.03 chronyd-starter
+    140 root      20   0    4472   3092   2852 S   0.0   0.1   0:00.01 cron
+    143 message+  20   0    8796   5324   4640 S   0.0   0.1   0:00.03 dbus-daemon
+    147 root      20   0   44096  29840  14704 S   0.0   0.5   0:00.21 networkd-dispat
+    157 root      20   0   18388   9448   8148 S   0.0   0.2   0:00.07 systemd-logind
+    194 root      20   0 1866032  15276  12552 S   0.0   0.3   0:00.07 wsl-pro-service
+    204 syslog    20   0  220548   5932   4660 S   0.0   0.1   0:00.05 rsyslogd
+    259 _chrony   20   0   20424   7860   7052 S   0.0   0.1   0:00.03 chronyd
+    264 _chrony   20   0   12096   2452   1808 S   0.0   0.0   0:00.00 chronyd
+    271 root      20   0  123464  32716  18104 S   0.0   0.6   0:00.13 unattended-upgr
+    275 root      20   0    5492   2756   2572 S   0.0   0.0   0:00.00 agetty
+    320 root      20   0    3828   1492   1364 S   0.0   0.0   0:00.00 SessionLeader
+    321 root      20   0    3896   1356   1160 S   0.0   0.0   0:00.07 Relay(322)
+    322 kaushik   20   0    6268   5596   3928 S   0.0   0.1   0:00.17 bash
+    323 root      20   0    8652   5540   4692 S   0.0   0.1   0:00.01 login
+    367 kaushik   20   0   22352  13504  10868 S   0.0   0.2   0:00.16 systemd
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ sleep 300 &
+[1] 625
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ PID=$!
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ echo "Started practice process with PID: $PID"
+Started practice process with PID: 625
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ ps -p "$PID"
+    PID TTY          TIME CMD
+    625 pts/0    00:00:00 sleep
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ kill "$PID"
+[1]+  Terminated                 sleep 300
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$ ps -p "$PID"
+    PID TTY          TIME CMD
+kaushik@KAUSHIK:~/NSECIT401P/Practical02$
+
+
+
+
+
+
+
+
+
+
