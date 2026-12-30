@@ -1,4 +1,4 @@
-Linux-Practical-02(N-SSCIT401P)
+Linux-Practical-02
 
 
 kaushik@KAUSHIK:~$ mkdir -p ~/NSECIT401P/Practical02
